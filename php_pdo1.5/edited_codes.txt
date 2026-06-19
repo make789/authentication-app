@@ -1,0 +1,81 @@
+    
+         <!--     <div class="movies_container">
+                  
+                  <h2   class="movies_header" > Movies Results</h2> <br><br>
+                      <?php while($row = pg_fetch_assoc($actor_result)): ?>
+          
+                          <div class="actors_results">
+          
+                              <h2> <?php echo $row ['first_name']; ?> &nbsp;<?php echo $row ['last_name']; ?></h2>
+                              
+                              <h3> Stared in : <em> <?php echo $row['title']; ?> </em></h2>  
+                              <p> in the Year &nbsp;  <b> <u><?php echo $row['release_date']; ?> </u></b></p> 
+                              <br> <br>
+                      </div> 
+                <?php endwhile; ?>
+                <h1> After body part</h1>
+             </div>
+
+    
+                    <?php  while($row =  pg_fetch_assoc($movies_result)): ?>
+
+                       <option value="<?php echo $row['movie_id'] ?>">  <?php echo $row['movie_id'] ?>  <?php echo $row['title'] ?>  </option>
+
+                     <?php endwhile; ?> 
+
+<!--
+    <aside class="sidecomponent"> 
+        
+    
+    <div class="category_list_container">
+              
+              <div class="movies_container">
+                  
+                  <h2   class="movies_header" > Movies Results</h2> <br><br>
+                      <?php while($row = pg_fetch_assoc($actor_result)): ?>
+          
+                          <div class="actors_results">
+          
+                              <h2> <?php echo $row ['first_name']; ?> &nbsp;<?php echo $row ['last_name']; ?></h2>
+                              
+                              <h3> Stared in : <em> <?php echo $row['title']; ?> </em></h2>  
+                              <p> in the Year &nbsp;  <b> <u><?php echo $row['release_date']; ?> </u></b></p> 
+                              <br> <br>
+                      </div> 
+                <?php endwhile; ?>
+                <h1> After body part</h1>
+             </div>
+                          
+                      </div>   
+    </aside>
+
+
+   
+ <div class="referencecontainer">  
+            
+    <div class="movies_container">
+        
+            
+          <h1> After body part</h1>
+       </div>
+    </div>   
+
+
+<!-- 
+    <div class="services">
+
+        <div class="service1"></div>
+        <div class="service2"></div> 
+        <div class="service3"></div>
+    
+    </div>
+-->
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,82 @@
+  SQL QUERIES
+
+ CREATING STORED PROCEDURE
+
+
+DELIMITER $$
+
+  CREATE PROCEDURE find_user_by_id (IN user_id_param INTEGER)
+
+BEGIN 
+
+  SELECT * FROM user 
+  WHERE user_id = user_id_param;
+
+END $$
+
+DELIMITER ;
+
+
+--------------------
+
+
+UPDATE employee SET Salary = Salary-100 WHERE user_id =4;
+UPDATE employee SET Salary = Salary+100 WHERE user_id =3;
+
+==========================
+
+trigger
+
+DELIMITER $$
+CREATE TRIGGER emp_to_market_info_trigger 
+ AFTER INSERT ON employee;
+ FOR EACH ROW
+
+BEGIN
+INSERT INTO marketing_info (first_name, last_name, dob,email) 
+VALUES (NEW.first_name, NEW.last_name, NEW.dob, NEW.email);
+
+END$$
+DELIMITER ;
+========================================
+SUBQUERIES ( AS substitute for joins )
+
+SELECT * FROM employee
+ WHERE user_id IN ( SELECT user_id FROM user WHERE user_id>5 );
+
+
+
+UPDATE employee SET Salary=1005
+ WHERE Salary IN (SELECT Salary FROM employee WHERE Salary<5
+
+
+----------
+
+UPDATE employee 
+SET Salary = 1001
+WHERE Salary IS NULL;
+
+---
+UPDATE employee 
+SET Salary = COALESCE (Salary, 1002)
+WHERE Salary=1001;
+
+--
+UPDATE marketing_info SET Salary = salary*10 WHERE Salary= 1001;
+
+------------  version 1.2.1 - 1.2.2
+ALTER TABLE users12 MODIFY picture VARCHAR(50);
+--------------------------------------------
+
+ALTER TABLE users12
+RENAME COLUMN picture TO user_picture;
+-------------------------------
+
+UPDATE users12 SET username='mike12'  WHERE user_id=2;
+
+-------------------------------------------------- AFTER version 1.2.3 -----------------------------
+ 
+CREATE TABLE authentication1.users12 LIKE authentication.users12;    
+
+
+
